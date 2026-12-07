@@ -37,6 +37,7 @@ class MainActivity : Activity() {
 
         val gl = GLSurfaceView(this).apply {
             setEGLContextClientVersion(2)
+            setEGLConfigChooser(8, 8, 8, 8, 16, 0)
             setRenderer(object : GLSurfaceView.Renderer {
                 override fun onSurfaceCreated(g: GL10?, c: EGLConfig?) = NativeLib.surfaceCreated()
                 override fun onSurfaceChanged(g: GL10?, w: Int, h: Int) = NativeLib.resize(w, h)
